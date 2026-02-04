@@ -1,0 +1,358 @@
+/* --- CSS Variables & Reset --- */
+:root {
+    --bg-dark: #050510;
+    --bg-dark-2: #0f0c29;
+    --neon-blue: #00f3ff;
+    --neon-pink: #ff00ff;
+    --neon-purple: #bc13fe;
+    --text-main: #ffffff;
+    --text-dim: #b3b3b3;
+    --glass: rgba(255, 255, 255, 0.05);
+    --border-glow: 0 0 10px rgba(0, 243, 255, 0.5);
+    --font-heading: 'Orbitron', sans-serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- Particle Canvas --- */
+#cosmic-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(circle at center, #1a0b2e 0%, #000000 100%);
+}
+
+/* --- Navigation --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(5, 5, 16, 0.8);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.dot { color: var(--neon-blue); }
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--neon-blue); text-shadow: 0 0 8px var(--neon-blue); }
+
+.cta-btn {
+    border: 1px solid var(--neon-purple);
+    padding: 8px 20px;
+    border-radius: 20px;
+    color: var(--neon-purple) !important;
+}
+
+.cta-btn:hover {
+    background: var(--neon-purple);
+    color: white !important;
+    box-shadow: 0 0 15px var(--neon-purple);
+}
+
+.mobile-toggle { display: none; color: white; font-size: 1.5rem; cursor: pointer; }
+
+/* --- Hero Section --- */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-content {
+    z-index: 2;
+    padding: 20px;
+}
+
+.hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: 4rem;
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-purple);
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-dim);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Glowing Portal Ring Effect */
+.portal-ring {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 243, 255, 0.3);
+    box-shadow: 0 0 50px rgba(0, 243, 255, 0.2), inset 0 0 50px rgba(188, 19, 254, 0.2);
+    animation: pulse-ring 4s infinite linear;
+    z-index: 1;
+}
+
+@keyframes pulse-ring {
+    0% { transform: scale(0.8); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 1; border-color: var(--neon-purple); }
+    100% { transform: scale(0.8); opacity: 0.5; }
+}
+
+/* Neon Button */
+.neon-button {
+    position: relative;
+    display: inline-block;
+    padding: 15px 40px;
+    color: var(--neon-blue);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 1.2rem;
+    overflow: hidden;
+    transition: 0.5s;
+    border: 2px solid var(--neon-blue);
+    font-family: var(--font-heading);
+}
+
+.neon-button:hover {
+    background: var(--neon-blue);
+    color: #050510;
+    box-shadow: 0 0 50px var(--neon-blue);
+}
+
+/* --- Social Verse (3D Grid) --- */
+.section-padding { padding: 100px 10%; }
+
+.section-title {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title span {
+    color: transparent;
+    -webkit-text-stroke: 1px var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    perspective: 1000px; /* Essential for 3D */
+}
+
+.social-card {
+    text-decoration: none;
+    color: white;
+    background: var(--glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 40px 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: transform 0.1s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+    transform-style: preserve-3d;
+}
+
+.social-card:hover {
+    transform: translateZ(20px);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    border-color: var(--neon-blue);
+}
+
+.social-card i {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    transition: 0.3s;
+    transform: translateZ(30px); /* Pop icon out */
+}
+
+/* Specific Social Colors */
+.instagram:hover i { color: #E1306C; text-shadow: 0 0 15px #E1306C; }
+.youtube:hover i { color: #FF0000; text-shadow: 0 0 15px #FF0000; }
+.whatsapp:hover i { color: #25D366; text-shadow: 0 0 15px #25D366; }
+.facebook:hover i { color: #1877F2; text-shadow: 0 0 15px #1877F2; }
+.twitter:hover i { color: #1DA1F2; text-shadow: 0 0 15px #1DA1F2; }
+.linkedin:hover i { color: #0077b5; text-shadow: 0 0 15px #0077b5; }
+.pinterest:hover i { color: #E60023; text-shadow: 0 0 15px #E60023; }
+.amazon:hover i { color: #FF9900; text-shadow: 0 0 15px #FF9900; }
+.threads:hover i { color: #ffffff; text-shadow: 0 0 15px #ffffff; }
+
+.card-content h3 { margin-bottom: 5px; font-family: var(--font-heading); transform: translateZ(20px); }
+.card-content p { color: var(--text-dim); font-size: 0.9rem; transform: translateZ(20px); }
+
+/* --- Blog Section --- */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.blog-card {
+    background: #0f0c1f;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.4s;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.blog-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-color: var(--neon-pink);
+}
+
+.img-box {
+    height: 200px;
+    overflow: hidden;
+}
+
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.blog-card:hover .img-box img { transform: scale(1.1); }
+
+.text-box { padding: 25px; }
+
+.category {
+    color: var(--neon-blue);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.text-box h3 {
+    margin: 10px 0;
+    font-size: 1.4rem;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--neon-pink);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.read-more i { margin-left: 5px; transition: 0.3s; }
+.read-more:hover i { margin-left: 10px; }
+
+/* --- Footer --- */
+footer {
+    background: #020205;
+    padding: 80px 20px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+}
+
+.newsletter-form {
+    margin: 30px auto;
+    max-width: 500px;
+    display: flex;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 15px;
+    border: none;
+    background: #1a1a2e;
+    color: white;
+    outline: none;
+}
+
+.newsletter-form button {
+    padding: 15px 30px;
+    background: var(--neon-purple);
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.newsletter-form button:hover { background: var(--neon-pink); }
+
+.footer-links {
+    margin: 30px 0;
+}
+
+.footer-links a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    opacity: 0.7;
+    transition: 0.3s;
+}
+
+.footer-links a:hover { opacity: 1; color: var(--neon-blue); }
+
+.copyright { color: #555; font-size: 0.8rem; }
+
+/* --- Mobile Animation Classes --- */
+.fade-in { opacity: 0; transform: translateY(30px); transition: 0.8s; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 2.5rem; }
+    .nav-links { display: none; } /* Simplified for demo */
+    .mobile-toggle { display: block; }
+    .portal-ring { width: 300px; height: 300px; }
+}
